@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>FIRE</title>
+
+<style>
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #050505;
+    color: white;
+}
+
+
+/* =========================
+   KAHOOT-STYLE PIN SCREEN
+========================= */
+
+#loginScreen {
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #f2f2f2;
+
+    padding: 20px;
+}
+
+.joinBox {
+    width: 430px;
+    max-width: 100%;
+
+    background: white;
+
+    padding: 45px 35px;
+
+    border-radius: 8px;
+
+    text-align: center;
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.20);
+}
+
+.joinLogo {
+    font-size: 65px;
+    margin-bottom: 5px;
+}
+
+.joinBox h1 {
+    color: #ff6500;
+
+    font-size: 48px;
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    margin-bottom: 10px;
+}
+
+.joinText {
+    color: #555;
+
+    font-size: 18px;
+
+    margin-bottom: 25px;
+}
+
+.pinLabel {
+    display: block;
+
+    text-align: left;
+
+    color: #333;
+
+    font-size: 13px;
+
+    font-weight: bold;
+
+    margin-bottom: 7px;
+}
+
+#codeInput {
+    width: 100%;
+
+    height: 65px;
+
+    border: 2px solid #ccc;
+
+    border-radius: 5px;
+
+    text-align: center;
+
+    font-size: 25px;
+
+    font-weight: bold;
+
+    letter-spacing: 5px;
+
+    outline: none;
+}
+
+#codeInput:focus {
+    border-color: #ff6500;
+}
+
+#enterButton {
+    width: 100%;
+
+    height: 60px;
+
+    margin-top: 12px;
+
+    border: none;
+
+    border-radius: 5px;
+
+    background: #ff6500;
+
+    color: white;
+
+    font-size: 20px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+#enterButton:hover {
+    background: #e95700;
+
+    transform: translateY(-2px);
+}
+
+#error {
+    display: none;
+
+    color: #e53935;
+
+    margin-top: 15px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   FIRE WEBSITE
+========================= */
+
+#fireWebsite {
+    display: none;
+
+    min-height: 100vh;
+
+    background: #050505;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    height: 82px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 35px;
+
+    background: #090909;
+
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    color: #ff6500;
+
+    font-size: 30px;
+
+    font-weight: 900;
+
+    letter-spacing: 5px;
+
+    text-shadow:
+        0 0 15px #ff6500;
+}
+
+nav a {
+    color: #aaa;
+
+    text-decoration: none;
+
+    margin-left: 25px;
+
+    transition: 0.2s;
+}
+
+nav a:hover {
+    color: #ff6500;
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    text-align: center;
+
+    padding: 45px 20px 50px;
+
+    background:
+        radial-gradient(
+            circle,
+            #351400,
+            #080808 65%
+        );
+}
+
+.hero h1 {
+    font-size: clamp(60px, 10vw, 100px);
+
+    letter-spacing: 12px;
+
+    color: #ff6500;
+
+    text-shadow:
+        0 0 10px #ff6500,
+        0 0 35px #ff6500;
+}
+
+.hero p {
+    margin-top: 10px;
+
+    color: #999;
+
+    font-size: 18px;
+}
+
+
+/* =========================
+   GAMES SECTION
+========================= */
+
+.container {
+    max-width: 1160px;
+
+    margin: auto;
+
+    padding: 35px 20px;
+}
+
+.sectionTitle {
+    font-size: 28px;
+
+    border-left: 5px solid #ff6500;
+
+    padding-left: 12px;
+
+    margin-bottom: 22px;
+}
+
+.tiles {
+    display: grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(250px, 1fr)
+        );
+
+    gap: 20px;
+}
+
+
+/* =========================
+   GAME CARDS
+========================= */
+
+.gameCard {
+    min-height: 220px;
+
+    padding: 25px;
+
+    background: #101010;
+
+    border: 1px solid #292929;
+
+    border-radius: 14px;
+
+    transition: 0.2s;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+}
+
+.gameCard:hover {
+    transform: translateY(-5px);
+
+    border-color: #ff6500;
+
+    box-shadow:
+        0 10px 30px #ff650033;
+}
+
+.gameIcon {
+    font-size: 45px;
+
+    margin-bottom: 12px;
+}
+
+.gameCard h3 {
+    font-size: 23px;
+
+    margin-bottom: 7px;
+}
+
+.gameCard p {
+    color: #777;
+
+    line-height: 1.5;
+
+    margin-bottom: 18px;
+}
+
+.playButton {
+    width: 100%;
+
+    height: 37px;
+
+    border: none;
+
+    border-radius: 7px;
+
+    background: #ff6500;
+
+    color: white;
+
+    font-size: 14px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.playButton:hover {
+    background: #ff7500;
+}
+
+
+/* =========================
+   EMPTY GAME CARD
+========================= */
+
+.emptyCard {
+    min-height: 220px;
+
+    border: 1px dashed #444;
+
+    border-radius: 14px;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    color: #555;
+}
+
+.emptyCard span {
+    display: block;
+
+    font-size: 45px;
+
+    color: #ff6500;
+
+    margin-bottom: 5px;
+}
+
+
+/* =========================
+   ABOUT
+========================= */
+
+#about {
+    padding-top: 10px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    text-align: center;
+
+    padding: 45px;
+
+    color: #555;
+
+    border-top: 1px solid #222;
+
+    margin-top: 30px;
+}
+
+
+/* =========================
+   GAME VIEW
+========================= */
+
+#gameView {
+    display: none;
+
+    position: fixed;
+
+    inset: 0;
+
+    background: #000;
+
+    z-index: 1000;
+}
+
+.gameHeader {
+    height: 60px;
+
+    background: #090909;
+
+    border-bottom: 1px solid #222;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 20px;
+}
+
+.gameHeaderTitle {
+    color: #ff6500;
+
+    font-size: 20px;
+
+    font-weight: bold;
+}
+
+.backButton {
+    border: none;
+
+    background: #ff6500;
+
+    color: white;
+
+    padding: 10px 18px;
+
+    border-radius: 6px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+.backButton:hover {
+    background: #e95700;
+}
+
+#gameFrame {
+    width: 100%;
+
+    height: calc(100vh - 60px);
+
+    border: none;
+
+    background: #000;
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 0 15px;
+    }
+
+    nav a {
+        margin-left: 10px;
+    }
+
+    .joinBox {
+        padding: 35px 25px;
+    }
+
+    .hero h1 {
+        letter-spacing: 7px;
+    }
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     KAHOOT-STYLE START SCREEN
+========================= -->
+
+<div id="loginScreen">
+
+    <div class="joinBox">
+
+        <div class="joinLogo">
+            🔥
+        </div>
+
+        <h1>
+            FIRE
+        </h1>
+
+        <p class="joinText">
+            Enter the code to continue
+        </p>
+
+        <label
+            class="pinLabel"
+            for="codeInput"
+        >
+            GAME PIN
+        </label>
+
+        <input
+            id="codeInput"
+            type="text"
+            inputmode="numeric"
+            maxlength="6"
+            placeholder="Game PIN"
+        >
+
+        <button
+            id="enterButton"
+            onclick="unlockSite()"
+        >
+            ENTER
+        </button>
+
+        <div id="error">
+            That's not the right code.
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================
+     FIRE WEBSITE
+========================= -->
+
+<div id="fireWebsite">
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <div class="logo">
+            🔥 FIRE
+        </div>
+
+        <nav>
+
+            <a href="#games">
+                Games
+            </a>
+
+            <a href="#about">
+                About
+            </a>
+
+        </nav>
+
+    </header>
+
+
+
+    <!-- HERO -->
+
+    <section class="hero">
+
+        <h1>
+            FIRE
+        </h1>
+
+        <p>
+            Your game hub.
+        </p>
+
+    </section>
+
+
+
+    <!-- GAMES -->
+
+    <main
+        class="container"
+        id="games"
+    >
+
+        <h2 class="sectionTitle">
+            🔥 Games
+        </h2>
+
+
+        <div class="tiles">
+
+
+            <!-- SR3D -->
+
+            <div class="gameCard">
+
+                <div>
+
+                    <div class="gameIcon">
+                        🏂
+                    </div>
+
+                    <h3>
+                        SR3D
+                    </h3>
+
+                    <p>
+                        Snow Rider 3D
+                    </p>
+
+                </div>
+
+                <button
+                    class="playButton"
+                    onclick="openSR3D()"
+                >
+                    PLAY
+                </button>
+
+            </div>
+
+
+
+            <!-- EAGLE CRAFT -->
+
+            <div class="gameCard">
+
+                <div>
+
+                    <div class="gameIcon">
+                        🦅
+                    </div>
+
+                    <h3>
+                        Eagle---Craft
+                    </h3>
+
+                    <p>
+                        More coming soon.
+                    </p>
+
+                </div>
+
+                <button
+                    class="playButton"
+                    onclick="eagleComingSoon()"
+                >
+                    PLAY
+                </button>
+
+            </div>
+
+
+
+            <!-- GAME THREE -->
+
+            <div class="gameCard">
+
+                <div>
+
+                    <div class="gameIcon">
+                        ❄️
+                    </div>
+
+                    <h3>
+                        Game Three
+                    </h3>
+
+                    <p>
+                        Your next game.
+                    </p>
+
+                </div>
+
+                <button
+                    class="playButton"
+                    onclick="gameComingSoon()"
+                >
+                    PLAY
+                </button>
+
+            </div>
+
+
+
+            <!-- EMPTY -->
+
+            <div class="emptyCard">
+
+                <div>
+
+                    <span>
+                        +
+                    </span>
+
+                    <p>
+                        More games coming soon...
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+
+
+    <!-- ABOUT -->
+
+    <section
+        class="container"
+        id="about"
+    >
+
+        <h2 class="sectionTitle">
+            About
+        </h2>
+
+        <p style="
+            color:#777;
+            line-height:1.7;
+        ">
+            Welcome to FIRE.
+        </p>
+
+    </section>
+
+
+
+    <footer>
+        FIRE 🔥
+    </footer>
+
+
+</div>
+
+
+
+<!-- =========================
+     INTERNAL GAME VIEW
+========================= -->
+
+<div id="gameView">
+
+    <div class="gameHeader">
+
+        <div class="gameHeaderTitle">
+            SR3D
+        </div>
+
+        <button
+            class="backButton"
+            onclick="closeGame()"
+        >
+            ← BACK
+        </button>
+
+    </div>
+
+
+    <iframe
+        id="gameFrame"
+        src=""
+        allowfullscreen>
+    </iframe>
+
+</div>
+
+
+
+<script>
+
+
+/* =========================
+   ACCESS CODE
+========================= */
+
+function unlockSite() {
+
+    const code =
+        document
+        .getElementById("codeInput")
+        .value
+        .trim();
+
+    const error =
+        document
+        .getElementById("error");
+
+
+    if (code === "605223") {
+
+        document
+        .getElementById("loginScreen")
+        .style.display = "none";
+
+        document
+        .getElementById("fireWebsite")
+        .style.display = "block";
+
+        error.style.display = "none";
+
+    }
+
+    else {
+
+        error.style.display = "block";
+
+        document
+        .getElementById("codeInput")
+        .value = "";
+
+    }
+
+}
+
+
+/* =========================
+   ENTER KEY
+========================= */
+
+document
+.getElementById("codeInput")
+.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Enter") {
+
+            unlockSite();
+
+        }
+
+    }
+);
+
+
+/* =========================
+   OPEN SR3D
+========================= */
+
+function openSR3D() {
+
+    document
+    .getElementById("fireWebsite")
+    .style.display = "none";
+
+    document
+    .getElementById("gameView")
+    .style.display = "block";
+
+    document
+    .getElementById("gameFrame")
+    .src =
+        "https://snowrider-unblocked.github.io/";
+
+}
+
+
+/* =========================
+   CLOSE GAME
+========================= */
+
+function closeGame() {
+
+    document
+    .getElementById("gameFrame")
+    .src = "";
+
+    document
+    .getElementById("gameView")
+    .style.display = "none";
+
+    document
+    .getElementById("fireWebsite")
+    .style.display = "block";
+
+}
+
+
+/* =========================
+   COMING SOON
+========================= */
+
+function eagleComingSoon() {
+
+    alert(
+        "Eagle---Craft is coming soon!"
+    );
+
+}
+
+
+function gameComingSoon() {
+
+    alert(
+        "This game is coming soon!"
+    );
+
+}
+
+</script>
+
+
+</body>
+</html>
